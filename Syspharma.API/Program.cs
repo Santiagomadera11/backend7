@@ -192,4 +192,6 @@ using (var scope = app.Services.CreateScope())
 
 await Syspharma.API.Startup.DataSeeder.SeedAsync(app.Services);
 
+app.Logger.LogInformation("Zona horaria: {Zona}. Hora del sistema: {Hora:yyyy-MM-dd HH:mm:ss}", TimeZoneInfo.Local.Id, DateTime.Now);
+
 app.Run();

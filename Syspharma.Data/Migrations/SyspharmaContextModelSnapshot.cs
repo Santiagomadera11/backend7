@@ -177,7 +177,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -217,7 +217,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -255,7 +255,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<TimeOnly>("Hora")
                         .HasColumnType("time without time zone")
@@ -345,7 +345,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCompra")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<DateTime?>("FechaEntrega")
                         .HasColumnType("timestamp")
@@ -485,7 +485,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaActualizacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Valor")
                         .IsRequired()
@@ -600,7 +600,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaDevolucion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<DateTime?>("FechaGestion")
                         .HasColumnType("timestamp")
@@ -895,7 +895,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaGasto")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<decimal>("Monto")
                         .HasColumnType("decimal(12, 2)")
@@ -949,7 +949,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<DateOnly>("FechaVencimiento")
                         .HasColumnType("date")
@@ -999,7 +999,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1054,7 +1054,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<TimeOnly?>("HoraFin")
                         .HasColumnType("time without time zone")
@@ -1167,7 +1167,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1238,7 +1238,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1286,7 +1286,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<DateOnly?>("FechaVencimientoProxima")
                         .HasColumnType("date")
@@ -1336,7 +1336,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("ultimaActualizacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.HasKey("Id")
                         .HasName("PK__producto__3213E83F11CBC83A");
@@ -1505,7 +1505,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1558,7 +1558,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1588,7 +1588,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaAsignacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<int>("PermisoId")
                         .HasColumnType("integer")
@@ -1640,7 +1640,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1681,7 +1681,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -1723,7 +1723,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaApertura")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<DateTime?>("FechaCierre")
                         .HasColumnType("timestamp")
@@ -1819,7 +1819,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaCreacion")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("boolean");
@@ -2055,7 +2055,7 @@ namespace Syspharma.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaVenta")
-                        .HasDefaultValueSql("now()");
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
 
                     b.Property<decimal>("Iva")
                         .HasColumnType("decimal(12, 2)")
