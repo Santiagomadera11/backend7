@@ -90,12 +90,6 @@ namespace Syspharma.Data.Repositories
             if (fechaHoraCita <= horaActualColombia)
                 throw new Exception("No se puede agendar una cita en una hora o día ya pasado.");
 
-            var yaOcupado = await _context.Citas.AnyAsync(c =>
-                c.MedicoId == dto.MedicoId && c.Fecha == fechaCita && c.Hora == horaCita &&
-                c.EstadoId != 5 && c.EstadoId != 6);
-            if (yaOcupado)
-                throw new Exception("Ya existe una cita agendada con este médico en esa fecha y hora.");
-
             var servicio = await _context.Servicios.FindAsync(dto.ServicioId);
             decimal? precioServicio = servicio?.Precio;
             string? nombreServicio = servicio?.Nombre;
@@ -149,12 +143,6 @@ namespace Syspharma.Data.Repositories
 
                 if (fechaHoraCita <= horaActualColombia)
                     throw new Exception("No se puede agendar una cita en una hora o día ya pasado.");
-
-                var yaOcupado = await _context.Citas.AnyAsync(c =>
-                    c.Id != dto.Id && c.MedicoId == dto.MedicoId && c.Fecha == fechaCita && c.Hora == horaCita &&
-                    c.EstadoId != 5 && c.EstadoId != 6);
-                if (yaOcupado)
-                    throw new Exception("Ya existe una cita agendada con este médico en esa fecha y hora.");
             }
 
             if (dto.ServicioId.HasValue && dto.ServicioId != cita.ServicioId)
