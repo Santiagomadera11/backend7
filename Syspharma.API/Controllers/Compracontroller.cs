@@ -72,6 +72,18 @@ namespace Syspharma.API.Controllers
             catch (Exception ex) { return BadRequest(new { message = ex.Message }); }
         }
 
+        [HttpPatch("{id}/factura")]
+        [RequirePermission("purchase.edit")]
+        public async Task<IActionResult> ActualizarFactura(int id, [FromBody] CompraFacturaDto dto)
+        {
+            try
+            {
+                var compra = await _service.ActualizarFactura(id, dto);
+                return Ok(compra);
+            }
+            catch (Exception ex) { return BadRequest(new { message = ex.Message }); }
+        }
+
         [HttpDelete("{id}")]
         [RequirePermission("purchase.delete")]
         public async Task<IActionResult> Eliminar(int id)

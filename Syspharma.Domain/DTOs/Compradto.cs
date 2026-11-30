@@ -29,11 +29,15 @@ namespace Syspharma.Domain.DTOs
         public string EstadoNombre { get; set; } = null!;
         public decimal Subtotal { get; set; }
         public decimal Iva { get; set; }
+        public decimal PorcentajeIva { get; set; }
         public decimal Total { get; set; }
         public string? Notas { get; set; }
         public string? Observaciones { get; set; }
         public DateTime? FechaCompra { get; set; }
         public DateTime? FechaEntrega { get; set; }
+        public string? NumeroFactura { get; set; }
+        public DateOnly? FechaVencimientoFactura { get; set; }
+        public DateOnly? FechaPago { get; set; }
         public List<CompraDetalleDto> Detalles { get; set; } = new();
     }
 
@@ -78,7 +82,24 @@ namespace Syspharma.Domain.DTOs
 
         public DateTime? FechaEntrega { get; set; }
 
+        [StringLength(50, ErrorMessage = "El número de factura no puede superar los 50 caracteres.")]
+        public string? NumeroFactura { get; set; }
+
+        public DateOnly? FechaVencimientoFactura { get; set; }
+
+        public DateOnly? FechaPago { get; set; }
+
         public List<CompraDetalleCreateDto> Detalles { get; set; } = new();
+    }
+
+    public class CompraFacturaDto
+    {
+        [StringLength(50, ErrorMessage = "El número de factura no puede superar los 50 caracteres.")]
+        public string? NumeroFactura { get; set; }
+
+        public DateOnly? FechaVencimientoFactura { get; set; }
+
+        public DateOnly? FechaPago { get; set; }
     }
 
     public class CompraUpdateDto
@@ -102,8 +123,15 @@ namespace Syspharma.Domain.DTOs
 
         public DateTime? FechaEntrega { get; set; }
 
+        [StringLength(50, ErrorMessage = "El número de factura no puede superar los 50 caracteres.")]
+        public string? NumeroFactura { get; set; }
+
+        public DateOnly? FechaVencimientoFactura { get; set; }
+
+        public DateOnly? FechaPago { get; set; }
+
         [Range(0, 100, ErrorMessage = "El porcentaje de IVA debe estar entre 0% y 100%.")]
-        public decimal PorcentajeIva { get; set; } = 19;
+        public decimal? PorcentajeIva { get; set; }
 
         public List<CompraDetalleCreateDto> Detalles { get; set; } = new();
     }

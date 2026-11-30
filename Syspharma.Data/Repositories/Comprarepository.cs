@@ -12,6 +12,7 @@ namespace Syspharma.Data.Repositories
         Task<CompraDto> Crear(CompraCreateDto dto);
         Task<CompraDto> Actualizar(CompraUpdateDto dto);
         Task<bool> CambiarEstado(int id, int estadoId);
+        Task<CompraDto> ActualizarFactura(int id, CompraFacturaDto dto);
         Task<bool> Eliminar(int id);
         Task<List<object>> ObtenerEstados();
     }
@@ -34,11 +35,15 @@ namespace Syspharma.Data.Repositories
             EstadoNombre = c.Estado?.Nombre ?? "",
             Subtotal = c.Subtotal,
             Iva = c.Iva,
+            PorcentajeIva = CalcularPorcentajeIva(c),
             Total = c.Total,
             Notas = c.Notas,
             Observaciones = c.Observaciones,
             FechaCompra = c.FechaCompra,
             FechaEntrega = c.FechaEntrega,
+            NumeroFactura = c.NumeroFactura,
+            FechaVencimientoFactura = c.FechaVencimientoFactura,
+            FechaPago = c.FechaPago,
             Detalles = c.CompraDetalles.Select(d => new CompraDetalleDto
             {
                 Id = d.Id,
@@ -51,6 +56,12 @@ namespace Syspharma.Data.Repositories
                 FechaVencimiento = d.FechaVencimiento
             }).ToList()
         };
+
+        private static string? LimpiarTexto(string? texto) =>
+            string.IsNullOrWhiteSpace(texto) ? null : texto.Trim();
+
+        private static decimal CalcularPorcentajeIva(Compra c) =>
+            c.Subtotal > 0 ? Math.Round(c.Iva / c.Subtotal * 100, 2) : 0;
 
         private string GenerarNumeroCompra() =>
             $"COM-{DateTime.Now:yyyyMMdd}-{new Random().Next(1000, 9999)}";
@@ -127,6 +138,9 @@ namespace Syspharma.Data.Repositories
                 Observaciones = dto.Observaciones,
                 FechaCompra = DateTime.Now,
                 FechaEntrega = dto.FechaEntrega,
+                NumeroFactura = LimpiarTexto(dto.NumeroFactura),
+                FechaVencimientoFactura = dto.FechaVencimientoFactura,
+                FechaPago = dto.FechaPago,
                 CompraDetalles = dto.Detalles.Select(d => new CompraDetalle
                 {
                     ProductoId = d.ProductoId,
@@ -185,13 +199,18 @@ namespace Syspharma.Data.Repositories
             compra.Notas = dto.Notas;
             compra.Observaciones = dto.Observaciones;
             compra.FechaEntrega = dto.FechaEntrega;
+            compra.NumeroFactura = LimpiarTexto(dto.NumeroFactura);
+            compra.FechaVencimientoFactura = dto.FechaVencimientoFactura;
+            compra.FechaPago = dto.FechaPago;
 
             _context.CompraDetalles.RemoveRange(compra.CompraDetalles);
 
             var subtotal = dto.Detalles.Sum(d => d.Cantidad * d.PrecioUnitario);
-            var iva = Math.Round(subtotal * (compra.Iva > 0 ? compra.Iva / compra.Subtotal : 0), 2);
+            var porcentajeIva = dto.PorcentajeIva ?? CalcularPorcentajeIva(compra);
+            var iva = Math.Round(subtotal * porcentajeIva / 100, 2);
 
             compra.Subtotal = subtotal;
+            compra.Iva = iva;
             compra.Total = subtotal + iva;
             compra.CompraDetalles = dto.Detalles.Select(d => new CompraDetalle
             {
@@ -281,6 +300,27 @@ namespace Syspharma.Data.Repositories
                 await transaction.RollbackAsync();
                 throw;
             }
+        }
+
+        // Solo cambia los datos de la factura; por eso se permite también en compras recibidas.
+        public async Task<CompraDto> ActualizarFactura(int id, CompraFacturaDto dto)
+        {
+            var compra = await _context.Compras
+                .Include(c => c.Estado)
+                .FirstOrDefaultAsync(c => c.Id == id)
+                ?? throw new Exception("Compra no encontrada");
+
+            if (compra.Estado.Nombre.ToLower() == "cancelada")
+                throw new Exception("No se puede modificar la factura de una compra cancelada.");
+            if (!dto.FechaPago.HasValue && !dto.FechaVencimientoFactura.HasValue)
+                throw new Exception("Indica la fecha de vencimiento o marca la factura como pagada.");
+
+            compra.NumeroFactura = LimpiarTexto(dto.NumeroFactura);
+            compra.FechaVencimientoFactura = dto.FechaVencimientoFactura;
+            compra.FechaPago = dto.FechaPago;
+            await _context.SaveChangesAsync();
+
+            return await ObtenerPorId(id) ?? MapDto(compra);
         }
 
         public async Task<bool> Eliminar(int id)

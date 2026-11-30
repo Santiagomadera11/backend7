@@ -140,6 +140,9 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
             entity.Property(e => e.EstadoId).HasColumnName("estadoId");
             entity.Property(e => e.FechaCompra).HasDefaultValueSql("now()").HasColumnType("timestamp").HasColumnName("fechaCompra");
             entity.Property(e => e.FechaEntrega).HasColumnType("timestamp").HasColumnName("fechaEntrega");
+            entity.Property(e => e.NumeroFactura).HasMaxLength(50).HasColumnName("numeroFactura");
+            entity.Property(e => e.FechaVencimientoFactura).HasColumnName("fechaVencimientoFactura");
+            entity.Property(e => e.FechaPago).HasColumnName("fechaPago");
             entity.Property(e => e.Iva).HasColumnType("decimal(12, 2)").HasColumnName("iva");
             entity.Property(e => e.Notas).HasColumnName("notas");
             entity.Property(e => e.NumeroCompra).HasMaxLength(50).HasColumnName("numeroCompra");

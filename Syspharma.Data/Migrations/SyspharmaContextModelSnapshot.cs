@@ -351,6 +351,14 @@ namespace Syspharma.Data.Migrations
                         .HasColumnType("timestamp")
                         .HasColumnName("fechaEntrega");
 
+                    b.Property<DateOnly?>("FechaPago")
+                        .HasColumnType("date")
+                        .HasColumnName("fechaPago");
+
+                    b.Property<DateOnly?>("FechaVencimientoFactura")
+                        .HasColumnType("date")
+                        .HasColumnName("fechaVencimientoFactura");
+
                     b.Property<decimal>("Iva")
                         .HasColumnType("decimal(12, 2)")
                         .HasColumnName("iva");
@@ -364,6 +372,11 @@ namespace Syspharma.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("numeroCompra");
+
+                    b.Property<string>("NumeroFactura")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("numeroFactura");
 
                     b.Property<string>("Observaciones")
                         .HasColumnType("text")

@@ -10,6 +10,7 @@ namespace Syspharma.Business.Services
         Task<CompraDto> Crear(CompraCreateDto dto);
         Task<CompraDto> Actualizar(CompraUpdateDto dto);
         Task<bool> CambiarEstado(int id, int estadoId);
+        Task<CompraDto> ActualizarFactura(int id, CompraFacturaDto dto);
         Task<bool> Eliminar(int id);
         Task<List<object>> ObtenerEstados();
     }
@@ -24,6 +25,7 @@ namespace Syspharma.Business.Services
         public Task<CompraDto> Crear(CompraCreateDto dto) => _repo.Crear(dto);
         public Task<CompraDto> Actualizar(CompraUpdateDto dto) => _repo.Actualizar(dto);
         public Task<bool> CambiarEstado(int id, int estadoId) => _repo.CambiarEstado(id, estadoId);
+        public Task<CompraDto> ActualizarFactura(int id, CompraFacturaDto dto) => _repo.ActualizarFactura(id, dto);
         public Task<bool> Eliminar(int id) => _repo.Eliminar(id);
         public Task<List<object>> ObtenerEstados() => _repo.ObtenerEstados();
     }

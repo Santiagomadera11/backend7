@@ -29,6 +29,12 @@ public partial class Compra
 
     public DateTime? FechaEntrega { get; set; }
 
+    public string? NumeroFactura { get; set; }
+
+    public DateOnly? FechaVencimientoFactura { get; set; }
+
+    public DateOnly? FechaPago { get; set; }
+
     public virtual ICollection<CompraDetalle> CompraDetalles { get; set; } = new List<CompraDetalle>();
 
     public virtual EstadosCompra Estado { get; set; } = null!;
