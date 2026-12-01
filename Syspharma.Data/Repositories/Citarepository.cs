@@ -46,8 +46,36 @@ namespace Syspharma.Data.Repositories
             FechaCreacion = c.FechaCreacion
         };
 
+        private static DateTime AhoraColombia()
+        {
+            TimeZoneInfo zona;
+            try
+            {
+                zona = TimeZoneInfo.FindSystemTimeZoneById("SA Pacific Standard Time");
+            }
+            catch (TimeZoneNotFoundException)
+            {
+                zona = TimeZoneInfo.FindSystemTimeZoneById("America/Bogota");
+            }
+            return TimeZoneInfo.ConvertTime(DateTime.UtcNow, zona);
+        }
+
+        // Una cita de un día anterior que nunca se confirmó ya no se puede atender: pasa a Cancelada.
+        private async Task CancelarVencidasSinConfirmar()
+        {
+            var cancelada = await _context.EstadosCita.FirstOrDefaultAsync(e => e.Nombre.ToLower() == "cancelada");
+            if (cancelada == null) return;
+
+            var hoy = DateOnly.FromDateTime(AhoraColombia());
+            await _context.Citas
+                .Where(c => c.Fecha < hoy && c.VentaId == null && c.Estado.Nombre.ToLower() == "confirmar asistencia")
+                .ExecuteUpdateAsync(s => s.SetProperty(c => c.EstadoId, cancelada.Id));
+        }
+
         public async Task<List<CitaDto>> ObtenerTodos(DateTime? desde = null)
         {
+            await CancelarVencidasSinConfirmar();
+
             var query = _context.Citas
                 .Include(c => c.Medico).Include(c => c.Estado)
                 .Include(c => c.Servicio).Include(c => c.Usuario)
@@ -62,6 +90,8 @@ namespace Syspharma.Data.Repositories
 
         public async Task<CitaDto?> ObtenerPorId(int id)
         {
+            await CancelarVencidasSinConfirmar();
+
             var c = await _context.Citas
                 .Include(c => c.Medico).Include(c => c.Estado)
                 .Include(c => c.Servicio).Include(c => c.Usuario)
@@ -75,17 +105,7 @@ namespace Syspharma.Data.Repositories
             var horaCita = TimeOnly.Parse(dto.Hora);
             var fechaHoraCita = fechaCita.ToDateTime(horaCita);
 
-            TimeZoneInfo colombiaZone;
-            try
-            {
-                colombiaZone = TimeZoneInfo.FindSystemTimeZoneById("SA Pacific Standard Time");
-            }
-            catch (TimeZoneNotFoundException)
-            {
-                colombiaZone = TimeZoneInfo.FindSystemTimeZoneById("America/Bogota");
-            }
-
-            var horaActualColombia = TimeZoneInfo.ConvertTime(DateTime.UtcNow, colombiaZone);
+            var horaActualColombia = AhoraColombia();
 
             if (fechaHoraCita <= horaActualColombia)
                 throw new Exception("No se puede agendar una cita en una hora o día ya pasado.");
@@ -129,17 +149,7 @@ namespace Syspharma.Data.Repositories
             {
                 var fechaHoraCita = fechaCita.ToDateTime(horaCita);
 
-                TimeZoneInfo colombiaZone;
-                try
-                {
-                    colombiaZone = TimeZoneInfo.FindSystemTimeZoneById("SA Pacific Standard Time");
-                }
-                catch (TimeZoneNotFoundException)
-                {
-                    colombiaZone = TimeZoneInfo.FindSystemTimeZoneById("America/Bogota");
-                }
-
-                var horaActualColombia = TimeZoneInfo.ConvertTime(DateTime.UtcNow, colombiaZone);
+                var horaActualColombia = AhoraColombia();
 
                 if (fechaHoraCita <= horaActualColombia)
                     throw new Exception("No se puede agendar una cita en una hora o día ya pasado.");
