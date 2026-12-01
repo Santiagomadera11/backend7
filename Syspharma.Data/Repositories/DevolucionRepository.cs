@@ -182,20 +182,23 @@ namespace Syspharma.Data.Repositories
                     {
                         if (!det.Reingresa) continue;
 
-                        var producto = await _context.Productos.FindAsync(det.ProductoId);
-                        if (producto != null)
-                        {
-                            producto.Stock += det.CantidadDevuelta;
-                            producto.UltimaActualizacion = DateTime.Now;
-                        }
-
                         var ventaDetalle = await _context.VentaDetalles
                             .Include(vd => vd.Lotes)
                             .FirstOrDefaultAsync(vd => vd.Id == det.DetalleVentaId);
 
+                        // La cantidad devuelta viene en la forma vendida (caja, blíster o unidad); el stock se maneja en unidades.
+                        var unidadesDevueltas = det.CantidadDevuelta * (ventaDetalle?.FactorUnidades ?? 1);
+
+                        var producto = await _context.Productos.FindAsync(det.ProductoId);
+                        if (producto != null)
+                        {
+                            producto.Stock += unidadesDevueltas;
+                            producto.UltimaActualizacion = DateTime.Now;
+                        }
+
                         if (ventaDetalle == null || !ventaDetalle.Lotes.Any()) continue;
 
-                        var pendiente = det.CantidadDevuelta;
+                        var pendiente = unidadesDevueltas;
                         foreach (var ventaDetalleLote in ventaDetalle.Lotes)
                         {
                             if (pendiente <= 0) break;
