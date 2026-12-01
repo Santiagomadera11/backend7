@@ -245,6 +245,7 @@ namespace Syspharma.Data.Repositories
         {
             var query = _context.DetallesDevoluciones
                 .Include(dd => dd.Producto)
+                .Include(dd => dd.DetalleVenta)
                 .Include(dd => dd.Devolucion).ThenInclude(d => d.Venta)
                 .Where(dd => !dd.Reingresa && dd.Devolucion.EstadoId == 2);
 
@@ -274,6 +275,8 @@ namespace Syspharma.Data.Repositories
                 ProductoId = dd.ProductoId,
                 ProductoNombre = dd.Producto?.Nombre ?? "",
                 CantidadPerdida = dd.CantidadDevuelta,
+                FormaVentaTipo = dd.DetalleVenta?.FormaVentaTipo,
+                UnidadesPerdidas = dd.CantidadDevuelta * (dd.DetalleVenta?.FactorUnidades ?? 1),
                 PrecioUnitario = dd.PrecioUnitario,
                 ValorPerdida = dd.CantidadDevuelta * dd.PrecioUnitario,
                 Motivo = dd.Devolucion.Motivo,

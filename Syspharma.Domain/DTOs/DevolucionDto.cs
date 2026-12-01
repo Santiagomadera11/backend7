@@ -101,6 +101,8 @@ namespace Syspharma.Domain.DTOs
         public int ProductoId { get; set; }
         public string ProductoNombre { get; set; } = "";
         public int CantidadPerdida { get; set; }
+        public string? FormaVentaTipo { get; set; }
+        public int UnidadesPerdidas { get; set; }
         public decimal PrecioUnitario { get; set; }
         public decimal ValorPerdida { get; set; }
         public string Motivo { get; set; } = "";

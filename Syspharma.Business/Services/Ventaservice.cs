@@ -22,6 +22,7 @@ namespace Syspharma.Business.Services
     {
         private readonly SyspharmaContext _context;
         private readonly IMapper _mapper;
+        private const long LockRegistroVentas = 5_790_001;
 
         public VentaService(SyspharmaContext context, IMapper mapper)
         {
@@ -69,6 +70,10 @@ namespace Syspharma.Business.Services
 
         public async Task<VentaDto> Crear(VentaCreateDto dto)
         {
+            // Las ventas se registran de a una para que dos simultáneas no lean el mismo stock o la misma caja.
+            using var transaction = await _context.Database.BeginTransactionAsync();
+            await _context.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock({0})", LockRegistroVentas);
+
             var usuario = await _context.Usuarios.Include(u => u.Role).FirstOrDefaultAsync(u => u.Id == dto.UsuarioId);
             var esAdministrador = usuario != null && usuario.Role.Nombre == "Administrador";
 
@@ -90,7 +95,6 @@ namespace Syspharma.Business.Services
             if (metodoPago == null)
                 throw new Exception("El método de pago seleccionado no es válido o no existe.");
 
-            using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
                 decimal subtotalProd = dto.Detalles?.Sum(d => (d.Cantidad * d.PrecioUnitario) - d.Descuento) ?? 0;
@@ -105,7 +109,7 @@ namespace Syspharma.Business.Services
 
                 var venta = new Venta
                 {
-                    NumeroVenta = $"VNT-{DateTime.Now:yyyyMMddHHmmss}",
+                    NumeroVenta = Guid.NewGuid().ToString("N"),
                     TurnoId = turno?.Id,
                     UsuarioId = dto.UsuarioId,
                     ClienteNombre = string.IsNullOrWhiteSpace(dto.ClienteNombre) ? "Consumidor Final" : dto.ClienteNombre,
@@ -126,6 +130,9 @@ namespace Syspharma.Business.Services
 
                 _context.Ventas.Add(venta);
                 await _context.SaveChangesAsync();
+
+                // El consecutivo de la venta nunca se repite, aunque se registren varias en el mismo segundo.
+                venta.NumeroVenta = $"VNT-{venta.FechaVenta:yyyyMMdd}-{venta.Id:D5}";
 
                 if (dto.Detalles != null && dto.Detalles.Any())
                 {
