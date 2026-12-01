@@ -734,6 +734,86 @@ namespace Syspharma.Data.Migrations
                     b.ToTable("disponibilidad_horarios", (string)null);
                 });
 
+            modelBuilder.Entity("Syspharma.Data.Entities.EgresoConsultorio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Anulado")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("anulado");
+
+                    b.Property<string>("Categoria")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("categoria");
+
+                    b.Property<string>("Concepto")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("concepto");
+
+                    b.Property<DateOnly>("Fecha")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha");
+
+                    b.Property<DateTime?>("FechaAnulacion")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("fechaAnulacion");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("fechaCreacion")
+                        .HasDefaultValueSql("timezone('America/Bogota', now())");
+
+                    b.Property<int?>("MedicoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("medicoId");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("decimal(12, 2)")
+                        .HasColumnName("monto");
+
+                    b.Property<string>("MotivoAnulacion")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("motivoAnulacion");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("observaciones");
+
+                    b.Property<int?>("UsuarioAnulacionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("usuarioAnulacionId");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer")
+                        .HasColumnName("usuarioId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Fecha");
+
+                    b.HasIndex("MedicoId");
+
+                    b.HasIndex("UsuarioAnulacionId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("egresos_consultorio", (string)null);
+                });
+
             modelBuilder.Entity("Syspharma.Data.Entities.EstadoDevolucion", b =>
                 {
                     b.Property<int>("Id")
@@ -2522,6 +2602,34 @@ namespace Syspharma.Data.Migrations
                         .HasConstraintName("FK_DisponibilidadHorarios_Medicos");
 
                     b.Navigation("Medico");
+                });
+
+            modelBuilder.Entity("Syspharma.Data.Entities.EgresoConsultorio", b =>
+                {
+                    b.HasOne("Syspharma.Data.Entities.Medico", "Medico")
+                        .WithMany()
+                        .HasForeignKey("MedicoId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("FK_EgresosConsultorio_Medicos");
+
+                    b.HasOne("Syspharma.Data.Entities.Usuario", "UsuarioAnulacion")
+                        .WithMany()
+                        .HasForeignKey("UsuarioAnulacionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("FK_EgresosConsultorio_UsuariosAnulacion");
+
+                    b.HasOne("Syspharma.Data.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_EgresosConsultorio_Usuarios");
+
+                    b.Navigation("Medico");
+
+                    b.Navigation("Usuario");
+
+                    b.Navigation("UsuarioAnulacion");
                 });
 
             modelBuilder.Entity("Syspharma.Data.Entities.Gasto", b =>

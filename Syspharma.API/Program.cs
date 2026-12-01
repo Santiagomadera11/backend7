@@ -131,6 +131,7 @@ builder.Services.AddScoped<ITurnoRepository, TurnoRepository>();
 builder.Services.AddScoped<IGastoRepository, GastoRepository>();
 builder.Services.AddScoped<IDisponibilidadRepository, DisponibilidadRepository>();
 builder.Services.AddScoped<IDevolucionRepository, DevolucionRepository>();
+builder.Services.AddScoped<IEgresoConsultorioRepository, EgresoConsultorioRepository>();
 
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddScoped<IRolMaestroService, RolMaestroService>();
@@ -149,6 +150,7 @@ builder.Services.AddScoped<ITurnoService, TurnoService>();
 builder.Services.AddScoped<IGastoService, GastoService>();
 builder.Services.AddScoped<IDisponibilidadService, DisponibilidadService>();
 builder.Services.AddScoped<IDevolucionService, DevolucionService>();
+builder.Services.AddScoped<IEgresoConsultorioService, EgresoConsultorioService>();
 
 builder.Services.AddMemoryCache();
 builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();

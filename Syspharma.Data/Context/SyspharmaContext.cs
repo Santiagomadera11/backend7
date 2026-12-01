@@ -63,6 +63,8 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
 
     public virtual DbSet<DetalleDevolucionLote> DetalleDevolucionLotes { get; set; }
 
+    public virtual DbSet<EgresoConsultorio> EgresosConsultorio { get; set; }
+
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
         base.ConfigureConventions(configurationBuilder);
@@ -894,6 +896,32 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
                 .HasForeignKey(d => d.LoteId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_DetalleDevolucionLotes_Lotes");
+        });
+
+        modelBuilder.Entity<EgresoConsultorio>(entity =>
+        {
+            entity.ToTable("egresos_consultorio");
+            entity.HasIndex(e => e.Fecha);
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Fecha).HasColumnName("fecha");
+            entity.Property(e => e.Concepto).HasMaxLength(150).HasColumnName("concepto");
+            entity.Property(e => e.Categoria).HasMaxLength(50).HasColumnName("categoria");
+            entity.Property(e => e.Monto).HasColumnType("decimal(12, 2)").HasColumnName("monto");
+            entity.Property(e => e.MedicoId).HasColumnName("medicoId");
+            entity.Property(e => e.Observaciones).HasMaxLength(500).HasColumnName("observaciones");
+            entity.Property(e => e.UsuarioId).HasColumnName("usuarioId");
+            entity.Property(e => e.FechaCreacion).HasDefaultValueSql("timezone('America/Bogota', now())").HasColumnName("fechaCreacion");
+            entity.Property(e => e.Anulado).HasDefaultValue(false).HasColumnName("anulado");
+            entity.Property(e => e.FechaAnulacion).HasColumnName("fechaAnulacion");
+            entity.Property(e => e.MotivoAnulacion).HasMaxLength(250).HasColumnName("motivoAnulacion");
+            entity.Property(e => e.UsuarioAnulacionId).HasColumnName("usuarioAnulacionId");
+
+            entity.HasOne(e => e.Medico).WithMany().HasForeignKey(e => e.MedicoId)
+                .OnDelete(DeleteBehavior.SetNull).HasConstraintName("FK_EgresosConsultorio_Medicos");
+            entity.HasOne(e => e.Usuario).WithMany().HasForeignKey(e => e.UsuarioId)
+                .OnDelete(DeleteBehavior.Restrict).HasConstraintName("FK_EgresosConsultorio_Usuarios");
+            entity.HasOne(e => e.UsuarioAnulacion).WithMany().HasForeignKey(e => e.UsuarioAnulacionId)
+                .OnDelete(DeleteBehavior.Restrict).HasConstraintName("FK_EgresosConsultorio_UsuariosAnulacion");
         });
 
         OnModelCreatingPartial(modelBuilder);

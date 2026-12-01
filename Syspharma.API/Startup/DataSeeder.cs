@@ -256,6 +256,7 @@ namespace Syspharma.API.Startup
             ("appointments.list", "Lista de citas", "Citas Médicas"),
             ("appointments.status", "Cambiar estado cita", "Citas Médicas"),
             ("appointments.availability", "Disponibilidad", "Citas Médicas"),
+            ("appointments.finance", "Caja del consultorio", "Citas Médicas"),
             ("appointments.doctors.view", "Ver médicos", "Citas Médicas"),
             ("appointments.doctors.create", "Agregar médico", "Citas Médicas"),
             ("appointments.doctors.edit", "Editar médico", "Citas Médicas"),
