@@ -35,6 +35,7 @@ builder.Services.AddIdentity<Usuario, IdentityRole<int>>(options =>
     options.Password.RequiredLength = 6;
 })
 .AddEntityFrameworkStores<SyspharmaContext>()
+.AddErrorDescriber<SpanishIdentityErrorDescriber>()
 .AddDefaultTokenProviders();
 
 builder.Services.AddAuthentication(options =>

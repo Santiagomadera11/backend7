@@ -111,7 +111,7 @@ namespace Syspharma.API.Controllers
 
                 var resultado = await _userManager.CreateAsync(usuario, dto.Contrasena);
                 if (!resultado.Succeeded)
-                    return BadRequest(new { message = string.Join(", ", resultado.Errors.Select(e => e.Description)) });
+                    return BadRequest(new { message = string.Join(" ", resultado.Errors.Select(e => e.Description)) });
 
                 await _context.Entry(usuario).Reference(u => u.Role).LoadAsync();
                 await _context.Entry(usuario).Reference(u => u.TipoDocumento).LoadAsync();
