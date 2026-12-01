@@ -21,6 +21,10 @@ public partial class CompraDetalle
 
     public DateOnly? FechaVencimiento { get; set; }
 
+    public decimal? PorcentajeGanancia { get; set; }
+
+    public decimal? PrecioVenta { get; set; }
+
     public virtual Compra Compra { get; set; } = null!;
 
     public virtual Producto Producto { get; set; } = null!;

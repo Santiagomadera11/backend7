@@ -168,6 +168,8 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
             entity.Property(e => e.Subtotal).HasColumnType("decimal(12, 2)").HasColumnName("subtotal");
             entity.Property(e => e.Lote).HasMaxLength(100).HasColumnName("lote");
             entity.Property(e => e.FechaVencimiento).HasColumnName("fechaVencimiento");
+            entity.Property(e => e.PorcentajeGanancia).HasColumnType("decimal(5, 2)").HasColumnName("porcentajeGanancia");
+            entity.Property(e => e.PrecioVenta).HasColumnType("decimal(12, 2)").HasColumnName("precioVenta");
             entity.HasOne(d => d.Compra).WithMany(p => p.CompraDetalles).HasForeignKey(d => d.CompraId).OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK_CompraDetalles_Compras");
             entity.HasOne(d => d.Producto).WithMany(p => p.CompraDetalles).HasForeignKey(d => d.ProductoId).OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK_CompraDetalles_Productos");
         });
@@ -723,6 +725,8 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
             entity.Property(e => e.Cantidad).HasColumnName("cantidad");
             entity.Property(e => e.FechaVencimiento).HasColumnName("fechaVencimiento");
             entity.Property(e => e.CostoUnitario).HasColumnType("decimal(12, 2)").HasColumnName("costoUnitario");
+            entity.Property(e => e.PorcentajeGanancia).HasColumnType("decimal(5, 2)").HasColumnName("porcentajeGanancia");
+            entity.Property(e => e.PrecioVenta).HasColumnType("decimal(12, 2)").HasColumnName("precioVenta");
             entity.Property(e => e.FechaCreacion).HasDefaultValueSql("timezone('America/Bogota', now())").HasColumnType("timestamp").HasColumnName("fechaCreacion");
 
             entity.HasOne(d => d.Producto)

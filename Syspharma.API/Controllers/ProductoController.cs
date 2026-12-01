@@ -181,6 +181,9 @@ namespace Syspharma.API.Controllers
                         l.NumeroLote,
                         l.FechaVencimiento,
                         CantidadDisponible = l.Cantidad,
+                        l.CostoUnitario,
+                        l.PorcentajeGanancia,
+                        l.PrecioVenta,
                         Estado = l.Cantidad == 0 ? "Agotado" :
                                  l.FechaVencimiento < hoy ? "Vencido" :
                                  l.FechaVencimiento <= limiteAlerta ? "Por vencer" : "Vigente"

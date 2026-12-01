@@ -439,9 +439,17 @@ namespace Syspharma.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("lote");
 
+                    b.Property<decimal?>("PorcentajeGanancia")
+                        .HasColumnType("decimal(5, 2)")
+                        .HasColumnName("porcentajeGanancia");
+
                     b.Property<decimal>("PrecioUnitario")
                         .HasColumnType("decimal(12, 2)")
                         .HasColumnName("precioUnitario");
+
+                    b.Property<decimal?>("PrecioVenta")
+                        .HasColumnType("decimal(12, 2)")
+                        .HasColumnName("precioVenta");
 
                     b.Property<int>("ProductoId")
                         .HasColumnType("integer")
@@ -960,6 +968,14 @@ namespace Syspharma.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("numeroLote");
+
+                    b.Property<decimal?>("PorcentajeGanancia")
+                        .HasColumnType("decimal(5, 2)")
+                        .HasColumnName("porcentajeGanancia");
+
+                    b.Property<decimal?>("PrecioVenta")
+                        .HasColumnType("decimal(12, 2)")
+                        .HasColumnName("precioVenta");
 
                     b.Property<int>("ProductoId")
                         .HasColumnType("integer")

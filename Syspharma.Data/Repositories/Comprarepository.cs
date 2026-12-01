@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Syspharma.Data.Context;
 using Syspharma.Data.Entities;
+using Syspharma.Domain;
 using Syspharma.Domain.DTOs;
 
 namespace Syspharma.Data.Repositories
@@ -53,7 +54,9 @@ namespace Syspharma.Data.Repositories
                 PrecioUnitario = d.PrecioUnitario,
                 Subtotal = d.Subtotal,
                 Lote = d.Lote,
-                FechaVencimiento = d.FechaVencimiento
+                FechaVencimiento = d.FechaVencimiento,
+                PorcentajeGanancia = d.PorcentajeGanancia,
+                PrecioVenta = d.PrecioVenta
             }).ToList()
         };
 
@@ -148,7 +151,9 @@ namespace Syspharma.Data.Repositories
                     PrecioUnitario = d.PrecioUnitario,
                     Subtotal = Math.Round(d.Cantidad * d.PrecioUnitario, 2),
                     Lote = d.Lote,
-                    FechaVencimiento = d.FechaVencimiento
+                    FechaVencimiento = d.FechaVencimiento,
+                    PorcentajeGanancia = d.PorcentajeGanancia,
+                    PrecioVenta = PrecioVentaCalculator.Calcular(d.PrecioUnitario, d.PorcentajeGanancia)
                 }).ToList()
             };
 
@@ -220,11 +225,40 @@ namespace Syspharma.Data.Repositories
                 PrecioUnitario = d.PrecioUnitario,
                 Subtotal = Math.Round(d.Cantidad * d.PrecioUnitario, 2),
                 Lote = d.Lote,
-                FechaVencimiento = d.FechaVencimiento
+                FechaVencimiento = d.FechaVencimiento,
+                PorcentajeGanancia = d.PorcentajeGanancia,
+                PrecioVenta = PrecioVentaCalculator.Calcular(d.PrecioUnitario, d.PorcentajeGanancia)
             }).ToList();
 
             await _context.SaveChangesAsync();
             return await ObtenerPorId(compra.Id) ?? MapDto(compra);
+        }
+
+        // Si el mismo producto llega en varios lotes, se usa el precio más alto para no perder margen.
+        private async Task AplicarPreciosVenta(IEnumerable<CompraDetalle> detalles)
+        {
+            var precios = detalles
+                .Where(d => d.PrecioVenta.HasValue)
+                .GroupBy(d => d.ProductoId)
+                .ToDictionary(g => g.Key, g => g.Max(d => d.PrecioVenta!.Value));
+
+            foreach (var (productoId, precioNuevo) in precios)
+            {
+                var producto = await _context.Productos
+                    .Include(p => p.FormasVenta)
+                    .FirstOrDefaultAsync(p => p.Id == productoId);
+                if (producto == null || producto.Precio == precioNuevo) continue;
+
+                foreach (var forma in producto.FormasVenta)
+                {
+                    forma.Precio = forma.Tipo == "Unidad"
+                        ? precioNuevo
+                        : PrecioVentaCalculator.AjustarFormaVenta(forma.Precio, forma.FactorUnidades, producto.Precio, precioNuevo);
+                }
+
+                producto.Precio = precioNuevo;
+                producto.UltimaActualizacion = DateTime.Now;
+            }
         }
 
         public async Task<bool> CambiarEstado(int id, int estadoId)
@@ -278,6 +312,8 @@ namespace Syspharma.Data.Repositories
                             Cantidad = det.Cantidad,
                             FechaVencimiento = det.FechaVencimiento ?? DateOnly.FromDateTime(DateTime.Today.AddYears(1)),
                             CostoUnitario = det.PrecioUnitario,
+                            PorcentajeGanancia = det.PorcentajeGanancia,
+                            PrecioVenta = det.PrecioVenta,
                             FechaCreacion = DateTime.Now
                         };
                         _context.Lotes.Add(lote);
@@ -288,6 +324,8 @@ namespace Syspharma.Data.Repositories
                             prod.Stock += det.Cantidad;
                         }
                     }
+
+                    await AplicarPreciosVenta(c.CompraDetalles);
                 }
             }
 

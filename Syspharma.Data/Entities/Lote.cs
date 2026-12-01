@@ -18,6 +18,10 @@ public partial class Lote
 
     public decimal CostoUnitario { get; set; }
 
+    public decimal? PorcentajeGanancia { get; set; }
+
+    public decimal? PrecioVenta { get; set; }
+
     public DateTime FechaCreacion { get; set; } = DateTime.Now;
 
     public virtual Producto Producto { get; set; } = null!;

@@ -14,6 +14,8 @@ namespace Syspharma.Domain.DTOs
         public decimal Subtotal { get; set; }
         public string? Lote { get; set; }
         public DateOnly? FechaVencimiento { get; set; }
+        public decimal? PorcentajeGanancia { get; set; }
+        public decimal? PrecioVenta { get; set; }
     }
 
     public class CompraDto
@@ -59,6 +61,9 @@ namespace Syspharma.Domain.DTOs
         public string? Lote { get; set; }
 
         public DateOnly? FechaVencimiento { get; set; }
+
+        [Range(0.0, 99.0, ErrorMessage = "El porcentaje de ganancia debe estar entre 0% y 99%.")]
+        public decimal? PorcentajeGanancia { get; set; }
     }
 
     public class CompraCreateDto
