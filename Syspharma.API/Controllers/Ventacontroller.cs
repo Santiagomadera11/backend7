@@ -74,6 +74,16 @@ namespace Syspharma.API.Controllers
             catch (Exception ex) { return BadRequest(new { message = ex.Message }); }
         }
 
+        [HttpPatch("{id}/cliente")]
+        [RequirePermission("sales.invoice")]
+        public async Task<IActionResult> ActualizarCliente(int id, [FromBody] VentaClienteDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.ClienteNombre))
+                return BadRequest(new { message = "El nombre del cliente es obligatorio." });
+            var venta = await _service.ActualizarCliente(id, dto);
+            return venta == null ? NotFound(new { message = "Venta no encontrada" }) : Ok(venta);
+        }
+
         [HttpPatch("{id}/anular")]
         [RequirePermission("sales.cancel")]
         public async Task<IActionResult> Anular(int id)

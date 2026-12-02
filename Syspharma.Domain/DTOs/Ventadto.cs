@@ -178,6 +178,19 @@ namespace Syspharma.Domain.DTOs
         public string? Notas { get; set; }
     }
 
+    public class VentaClienteDto
+    {
+        [Required(ErrorMessage = "El nombre del cliente es obligatorio.")]
+        [StringLength(100, ErrorMessage = "El nombre del cliente no puede superar los 100 caracteres.")]
+        public string ClienteNombre { get; set; } = "";
+
+        [StringLength(20, ErrorMessage = "El documento del cliente no puede superar los 20 caracteres.")]
+        public string? ClienteDocumento { get; set; }
+
+        [StringLength(20, ErrorMessage = "El teléfono del cliente no puede superar los 20 caracteres.")]
+        public string? ClienteTelefono { get; set; }
+    }
+
     public class EstadoVentaDto
     {
         public int Id { get; set; }

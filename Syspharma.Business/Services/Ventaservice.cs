@@ -16,6 +16,7 @@ namespace Syspharma.Business.Services
         Task<List<EstadoVentaDto>> ObtenerEstados();
         Task<bool> CambiarEstado(int id, int estadoId);
         Task<bool> Anular(int id);
+        Task<VentaDto?> ActualizarCliente(int id, VentaClienteDto dto);
     }
 
     public class VentaService : IVentaService
@@ -294,6 +295,17 @@ namespace Syspharma.Business.Services
             _mapper.Map(dto, venta);
             await _context.SaveChangesAsync();
             return await ObtenerPorId(venta.Id) ?? _mapper.Map<VentaDto>(venta);
+        }
+
+        public async Task<VentaDto?> ActualizarCliente(int id, VentaClienteDto dto)
+        {
+            var venta = await _context.Ventas.FindAsync(id);
+            if (venta == null) return null;
+            venta.ClienteNombre = dto.ClienteNombre.Trim();
+            venta.ClienteDocumento = string.IsNullOrWhiteSpace(dto.ClienteDocumento) ? null : dto.ClienteDocumento.Trim();
+            venta.ClienteTelefono = string.IsNullOrWhiteSpace(dto.ClienteTelefono) ? null : dto.ClienteTelefono.Trim();
+            await _context.SaveChangesAsync();
+            return await ObtenerPorId(id);
         }
 
         public async Task<bool> Eliminar(int id)
