@@ -251,9 +251,7 @@ namespace Syspharma.Data.Repositories
 
                 foreach (var forma in producto.FormasVenta)
                 {
-                    forma.Precio = forma.Tipo == "Unidad"
-                        ? precioNuevo
-                        : PrecioVentaCalculator.AjustarFormaVenta(forma.Precio, forma.FactorUnidades, producto.Precio, precioNuevo);
+                    forma.Precio = precioNuevo * forma.FactorUnidades;
                 }
 
                 producto.Precio = precioNuevo;

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Syspharma.Data.Context;
 using Syspharma.Data.Entities;
+using Syspharma.Domain;
 using Syspharma.Domain.DTOs;
 using System;
 using System.Collections.Generic;
@@ -122,14 +123,13 @@ namespace Syspharma.Data.Repositories
                     {
                         if (f.FactorUnidades < 1)
                             throw new Exception($"El factor de unidades para '{tipo}' debe ser mayor o igual a 1.");
-                        if (f.Precio <= 0)
-                            throw new Exception($"El precio para '{tipo}' debe ser mayor a 0.");
 
+                        // El blíster y la caja valen lo mismo que sus unidades sueltas.
                         normalizadas.Add(new ProductoFormaVentaDto
                         {
                             Id = f.Id,
                             Tipo = tipo,
-                            Precio = f.Precio,
+                            Precio = precioProducto * f.FactorUnidades,
                             FactorUnidades = f.FactorUnidades,
                             Activo = true
                         });
@@ -218,7 +218,7 @@ namespace Syspharma.Data.Repositories
                 PresentacionId = dto.PresentacionId,
                 CategoriaId = dto.CategoriaId,
                 ProveedorId = dto.ProveedorId,
-                Precio = dto.Precio,
+                Precio = PrecioVentaCalculator.Redondear(dto.Precio),
                 PrecioCompra = dto.PrecioCompra,
                 PorcentajeIva = dto.PorcentajeIva,
                 Stock = dto.Stock ?? 0,
@@ -290,7 +290,7 @@ namespace Syspharma.Data.Repositories
             producto.PresentacionId = dto.PresentacionId;
             producto.CategoriaId = dto.CategoriaId;
             producto.ProveedorId = dto.ProveedorId;
-            producto.Precio = dto.Precio;
+            producto.Precio = PrecioVentaCalculator.Redondear(dto.Precio);
             producto.PrecioCompra = dto.PrecioCompra;
             producto.PorcentajeIva = dto.PorcentajeIva;
             producto.Stock = dto.Stock ?? producto.Stock;

@@ -159,6 +159,8 @@ namespace Syspharma.Business.Services
                         var unidadesADescontar = d.Cantidad * factor;
 
                         var producto = await _context.Productos.FindAsync(d.ProductoId);
+                        if (producto != null && producto.Precio <= 0)
+                            throw new Exception($"'{producto.Nombre}' no tiene precio de venta. Asígnale uno en Productos o recibe una compra con % de ganancia.");
                         if (producto != null)
                         {
                             if (producto.Stock < unidadesADescontar)
