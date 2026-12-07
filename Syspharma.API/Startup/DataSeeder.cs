@@ -276,6 +276,9 @@ namespace Syspharma.API.Startup
             ("config.document_types.create", "Agregar tipo de documento", "Configuración"),
             ("config.document_types.edit", "Editar tipo de documento", "Configuración"),
             ("config.document_types.delete", "Eliminar tipo de documento", "Configuración"),
+            ("config.admin_routes.create", "Agregar vía de administración", "Configuración"),
+            ("config.admin_routes.edit", "Editar vía de administración", "Configuración"),
+            ("config.admin_routes.delete", "Eliminar vía de administración", "Configuración"),
         };
 
         private static async Task SeedPermisosAsync(SyspharmaContext context, Role roleAdmin)

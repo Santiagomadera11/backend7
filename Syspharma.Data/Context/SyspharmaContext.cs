@@ -65,6 +65,8 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
 
     public virtual DbSet<EgresoConsultorio> EgresosConsultorio { get; set; }
 
+    public virtual DbSet<ViaAdministracion> ViasAdministracion { get; set; }
+
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
         base.ConfigureConventions(configurationBuilder);
@@ -653,6 +655,19 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
                 .HasForeignKey(d => d.CitaId)
                 .OnDelete(DeleteBehavior.SetNull)
                 .HasConstraintName("FK_VentaDetalleServicios_Citas");
+        });
+
+        modelBuilder.Entity<ViaAdministracion>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.ToTable("vias_administracion");
+            entity.HasIndex(e => e.Nombre).IsUnique();
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Nombre).HasMaxLength(50).HasColumnName("nombre");
+            entity.Property(e => e.FechaCreacion)
+                .HasDefaultValueSql("timezone('America/Bogota', now())")
+                .HasColumnType("timestamp")
+                .HasColumnName("fechaCreacion");
         });
 
         modelBuilder.Entity<ProductoMedicamento>(entity =>
