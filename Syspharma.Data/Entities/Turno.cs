@@ -27,6 +27,12 @@ public partial class Turno
 
     public decimal? Diferencia { get; set; }
 
+    public decimal? VentasTransferencias { get; set; }
+
+    public decimal? MontoTransferencias { get; set; }
+
+    public decimal? DiferenciaTransferencias { get; set; }
+
     public string? Notas { get; set; }
 
     public DateTime? FechaApertura { get; set; }

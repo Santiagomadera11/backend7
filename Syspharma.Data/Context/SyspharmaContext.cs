@@ -473,6 +473,9 @@ public partial class SyspharmaContext : IdentityDbContext<Usuario, IdentityRole<
             entity.ToTable("turnos");
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Diferencia).HasColumnType("decimal(12, 2)").HasColumnName("diferencia");
+            entity.Property(e => e.VentasTransferencias).HasColumnType("decimal(12, 2)").HasColumnName("ventasTransferencias");
+            entity.Property(e => e.MontoTransferencias).HasColumnType("decimal(12, 2)").HasColumnName("montoTransferencias");
+            entity.Property(e => e.DiferenciaTransferencias).HasColumnType("decimal(12, 2)").HasColumnName("diferenciaTransferencias");
             entity.Property(e => e.Estado).HasMaxLength(20).HasDefaultValue("activo").HasColumnName("estado");
             entity.Property(e => e.FechaApertura).HasDefaultValueSql("timezone('America/Bogota', now())").HasColumnType("timestamp").HasColumnName("fechaApertura");
             entity.Property(e => e.FechaCierre).HasColumnType("timestamp").HasColumnName("fechaCierre");

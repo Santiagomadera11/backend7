@@ -1807,6 +1807,10 @@ namespace Syspharma.Data.Migrations
                         .HasColumnType("decimal(12, 2)")
                         .HasColumnName("diferencia");
 
+                    b.Property<decimal?>("DiferenciaTransferencias")
+                        .HasColumnType("decimal(12, 2)")
+                        .HasColumnName("diferenciaTransferencias");
+
                     b.Property<string>("Estado")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -1832,6 +1836,10 @@ namespace Syspharma.Data.Migrations
                     b.Property<decimal?>("MontoFinal")
                         .HasColumnType("decimal(12, 2)")
                         .HasColumnName("montoFinal");
+
+                    b.Property<decimal?>("MontoTransferencias")
+                        .HasColumnType("decimal(12, 2)")
+                        .HasColumnName("montoTransferencias");
 
                     b.Property<string>("Notas")
                         .HasColumnType("text")
@@ -1860,6 +1868,10 @@ namespace Syspharma.Data.Migrations
                     b.Property<int>("UsuarioId")
                         .HasColumnType("integer")
                         .HasColumnName("usuarioId");
+
+                    b.Property<decimal?>("VentasTransferencias")
+                        .HasColumnType("decimal(12, 2)")
+                        .HasColumnName("ventasTransferencias");
 
                     b.HasKey("Id")
                         .HasName("PK__turnos__3213E83F9A3D7F5A");

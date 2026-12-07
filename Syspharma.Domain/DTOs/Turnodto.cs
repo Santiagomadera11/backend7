@@ -17,6 +17,21 @@
         public string? Notas { get; set; }
         public DateTime? FechaApertura { get; set; }
         public DateTime? FechaCierre { get; set; }
+
+        // Cuadre por medio de pago (solo productos; los servicios van a la caja del consultorio).
+        public decimal VentasEfectivo { get; set; }
+        public decimal VentasTransferencias { get; set; }
+        public decimal EfectivoEsperado { get; set; }
+        public decimal? MontoTransferencias { get; set; }
+        public decimal? DiferenciaTransferencias { get; set; }
+        public List<TurnoVentasMetodoDto> VentasPorMetodo { get; set; } = new();
+    }
+
+    public class TurnoVentasMetodoDto
+    {
+        public string Metodo { get; set; } = "";
+        public decimal Total { get; set; }
+        public int Cantidad { get; set; }
     }
 
     public class TurnoAbrirDto
@@ -30,6 +45,7 @@
     {
         public int Id { get; set; }
         public decimal MontoFinal { get; set; }
+        public decimal? MontoTransferencias { get; set; }
         public string? Notas { get; set; }
     }
 }
